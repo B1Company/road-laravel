@@ -17,6 +17,7 @@ final class ImportRoleDto extends Data
         public array $permissions,
         public ?string $description = null,
         public ?bool $staff = null,
+        public ?array $assignableOn = null,
     ) {
     }
 }

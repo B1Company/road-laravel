@@ -17,6 +17,7 @@ final class CreateAssignmentDto extends Data
         public string $subjectId,
         public string $roleId,
         public ?string $expiresAt = null,
+        public mixed $resource = null,
     ) {
     }
 }

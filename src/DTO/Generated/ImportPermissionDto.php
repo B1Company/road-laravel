@@ -18,6 +18,7 @@ final class ImportPermissionDto extends Data
         public ?string $description = null,
         public ?string $category = null,
         public ?bool $staff = null,
+        public ?array $on = null,
     ) {
     }
 }

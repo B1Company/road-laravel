@@ -15,6 +15,7 @@ final class ImportCatalogDto extends Data
     public function __construct(
         public array $permissions,
         public array $roles,
+        public ?array $resources = null,
         public ?bool $prune = null,
         public ?bool $dryRun = null,
         public ?string $version = null,

@@ -17,6 +17,7 @@ final class CheckDto extends Data
         public ?string $scopeId = null,
         public ?string $businessUnitId = null,
         public ?string $platformId = null,
+        public mixed $resource = null,
         public ?string $catalog = null,
         public ?string $subjectType = null,
         public ?string $subjectId = null,
