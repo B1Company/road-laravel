@@ -66,14 +66,18 @@ it('shares props.road via the Inertia facade when the middleware runs', function
 
 it('doctor reports the shared-props pipeline as healthy when wired', function () {
     $this->artisan('road:doctor')
-        ->expectsOutputToContain('Inertia shared props wired');
+        ->expectsOutputToContain('Inertia shared props wired')
+        // The network probes are faked to fail, so the run as a whole fails.
+        ->assertExitCode(1);
 });
 
 it('doctor warns when Inertia auto-mount is disabled by config', function () {
     config()->set('road.inertia.enabled', false);
 
     $this->artisan('road:doctor')
-        ->expectsOutputToContain('Inertia auto-mount disabled');
+        ->expectsOutputToContain('Inertia auto-mount disabled')
+        // The network probes are faked to fail, so the run as a whole fails.
+        ->assertExitCode(1);
 });
 
 it('doctor fails when ShareRoadContext is missing from the web group', function () {
@@ -88,5 +92,7 @@ it('doctor fails when ShareRoadContext is missing from the web group', function 
     $router->middlewareGroup('web', $group);
 
     $this->artisan('road:doctor')
-        ->expectsOutputToContain('ShareRoadContext middleware is NOT in the `web` middleware group');
+        ->expectsOutputToContain('ShareRoadContext middleware is NOT in the `web` middleware group')
+        // The network probes are faked to fail, so the run as a whole fails.
+        ->assertExitCode(1);
 });
