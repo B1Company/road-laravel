@@ -11,6 +11,12 @@ contract from `alpha` to `v1` (see
 
 ## [Unreleased]
 
+## [0.1.0-alpha.11] — 2026-12-01
+
+### Added
+
+- **Generated DTOs for resource templates** (plan 80, B1-541). `BindResourceDto`, `MoveResourceDto`, `ResourceAddressDto` and `ImportResourceDto` are new; `CheckDto` and `CreateAssignmentDto` gain `resource`, and the catalog import DTOs gain `resources`, `on` and `assignableOn`. The SDK has no helpers for item scopes yet: these are the wire shapes only.
+
 ## [0.1.0-alpha.10] — 2026-11-11
 
 ### Added
